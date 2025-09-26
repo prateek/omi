@@ -1,0 +1,61 @@
+# Development Environment Variables
+# Copy this file to terraform.tfvars and update with your values
+
+# General Configuration
+environment    = "dev"
+project_name   = "omi-backend"
+cloud_provider = "aws"  # Options: aws, gcp, azure
+region         = "us-east-1"
+
+# Networking Configuration
+vpc_cidr           = "10.0.0.0/16"
+enable_nat_gateway = true
+
+# Container Configuration
+container_image  = "your-registry/omi-backend:latest"
+container_port   = 8080
+container_cpu    = 512   # CPU units (AWS: 512 = 0.5 vCPU, GCP/Azure: millicores)
+container_memory = 1024  # Memory in MB
+min_instances    = 1
+max_instances    = 3
+
+# Domain Configuration
+domain_name         = ""  # Leave empty for dev, e.g., "api-dev.omi.example.com"
+enable_https        = false
+ssl_certificate_arn = ""  # SSL certificate ARN/ID if using HTTPS
+
+# Database Configuration
+enable_redis     = true
+redis_node_type  = "cache.t3.micro"  # AWS specific, ignored for other providers
+
+# Application Environment Variables
+environment_variables = {
+  LOG_LEVEL           = "DEBUG"
+  ADMIN_KEY          = "your-dev-admin-key"
+  PINECONE_INDEX_NAME = "omi-dev"
+  # Add other non-sensitive environment variables here
+}
+
+# Secret Names (these secrets should exist in your cloud provider's secret manager)
+openai_api_key_secret_name           = "omi-dev-openai-api-key"
+deepgram_api_key_secret_name         = "omi-dev-deepgram-api-key"
+pinecone_api_key_secret_name         = "omi-dev-pinecone-api-key"
+firebase_service_account_secret_name = "omi-dev-firebase-service-account"
+
+# AWS Specific Variables
+# aws_ecs_task_execution_role_arn = ""  # Leave empty to create new
+
+# GCP Specific Variables
+# gcp_project_id = "your-gcp-project-id"
+# gcp_service_account_email = ""
+
+# Azure Specific Variables
+# azure_resource_group_name = "omi-backend-dev-rg"
+# azure_location = "eastus"
+
+# Tags
+tags = {
+  Owner       = "your-team"
+  CostCenter  = "development"
+  Application = "omi-backend"
+}

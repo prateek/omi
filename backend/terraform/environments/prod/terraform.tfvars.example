@@ -1,0 +1,73 @@
+# Production Environment Variables
+# IMPORTANT: Review all values carefully before deploying to production
+
+# General Configuration
+environment    = "prod"
+project_name   = "omi-backend"
+cloud_provider = "aws"  # Options: aws, gcp, azure
+region         = "us-east-1"
+
+# Networking Configuration
+vpc_cidr           = "10.0.0.0/16"
+enable_nat_gateway = true
+
+# Container Configuration - Production sizing
+container_image  = "your-registry/omi-backend:v1.0.0"  # Use specific version tags
+container_port   = 8080
+container_cpu    = 2048   # 2 vCPU
+container_memory = 4096   # 4 GB
+min_instances    = 3      # Minimum for high availability
+max_instances    = 20     # Scale based on your expected load
+
+# Domain Configuration - Required for production
+domain_name         = "api.omi.example.com"
+enable_https        = true
+ssl_certificate_arn = "arn:aws:acm:us-east-1:123456789:certificate/xxx"  # Your ACM certificate
+
+# Database Configuration
+enable_redis     = true
+redis_node_type  = "cache.r6g.large"  # Production-grade instance
+
+# Security
+enable_waf = true  # Web Application Firewall
+
+# Monitoring
+enable_monitoring = true
+
+# Application Environment Variables
+environment_variables = {
+  LOG_LEVEL           = "INFO"
+  ADMIN_KEY          = ""  # Leave empty, use secrets instead
+  PINECONE_INDEX_NAME = "omi-prod"
+  ENABLE_RATE_LIMIT   = "true"
+  RATE_LIMIT_REQUESTS = "100"
+  RATE_LIMIT_WINDOW   = "60"
+  # Add other non-sensitive environment variables here
+}
+
+# Secret Names - These must exist in your secrets manager
+openai_api_key_secret_name           = "omi-prod-openai-api-key"
+deepgram_api_key_secret_name         = "omi-prod-deepgram-api-key"
+pinecone_api_key_secret_name         = "omi-prod-pinecone-api-key"
+firebase_service_account_secret_name = "omi-prod-firebase-service-account"
+
+# AWS Specific Variables
+# aws_ecs_task_execution_role_arn = "arn:aws:iam::123456789:role/ecsTaskExecutionRole"
+
+# GCP Specific Variables
+# gcp_project_id = "your-gcp-project-id"
+# gcp_service_account_email = "omi-backend@your-project.iam.gserviceaccount.com"
+
+# Azure Specific Variables
+# azure_resource_group_name = "omi-backend-prod-rg"
+# azure_location = "eastus"
+
+# Tags
+tags = {
+  Owner       = "platform-team"
+  CostCenter  = "engineering"
+  Application = "omi-backend"
+  Environment = "production"
+  Compliance  = "required"
+  BackupRequired = "yes"
+}

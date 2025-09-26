@@ -1,0 +1,58 @@
+# Staging Environment Variables
+# Similar to production but with cost-optimized settings
+
+# General Configuration
+environment    = "staging"
+project_name   = "omi-backend"
+cloud_provider = "aws"  # Options: aws, gcp, azure
+region         = "us-east-1"
+
+# Networking Configuration
+vpc_cidr           = "10.1.0.0/16"  # Different from prod to avoid conflicts
+enable_nat_gateway = true
+
+# Container Configuration - Smaller than production
+container_image  = "your-registry/omi-backend:staging"
+container_port   = 8080
+container_cpu    = 1024   # 1 vCPU
+container_memory = 2048   # 2 GB
+min_instances    = 2      # Less than production
+max_instances    = 10     # Less than production
+
+# Domain Configuration
+domain_name         = "api-staging.omi.example.com"
+enable_https        = true
+ssl_certificate_arn = "arn:aws:acm:us-east-1:123456789:certificate/yyy"
+
+# Database Configuration
+enable_redis     = true
+redis_node_type  = "cache.t3.small"  # Smaller than production
+
+# Security
+enable_waf = false  # Optional for staging
+
+# Monitoring
+enable_monitoring = true
+
+# Application Environment Variables
+environment_variables = {
+  LOG_LEVEL           = "DEBUG"  # More verbose for debugging
+  ADMIN_KEY          = ""
+  PINECONE_INDEX_NAME = "omi-staging"
+  ENABLE_DEBUG_MODE   = "true"
+  # Add other non-sensitive environment variables here
+}
+
+# Secret Names
+openai_api_key_secret_name           = "omi-staging-openai-api-key"
+deepgram_api_key_secret_name         = "omi-staging-deepgram-api-key"
+pinecone_api_key_secret_name         = "omi-staging-pinecone-api-key"
+firebase_service_account_secret_name = "omi-staging-firebase-service-account"
+
+# Tags
+tags = {
+  Owner       = "platform-team"
+  CostCenter  = "engineering"
+  Application = "omi-backend"
+  Environment = "staging"
+}

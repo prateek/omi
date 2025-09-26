@@ -1,0 +1,60 @@
+# Terraform files
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+*.auto.tfvars
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Plan files
+*.tfplan
+tfplan
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Sensitive files
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.csr
+*credentials*
+*secret*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.backup
+*.bak
+
+# Local test files
+test/
+tmp/
+
+# Kubeconfig files
+kubeconfig*
+.kube/
+
+# Environment specific files that should not be committed
+environments/*/terraform.tfvars
+environments/*/.terraform/
+environments/*/terraform.tfstate*
+environments/*/tfplan
